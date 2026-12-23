@@ -1,0 +1,18 @@
+# What the build makes
+/_output/*
+/_models/*
+/docs/
+_docs/
+_docs_src/
+__pycache__/
+*.py[cod]
+.doit-db.sqlite*
+/chartbook.links.toml
+.DS_Store
+
+# A real project COMMITS chartbook.lock. It is what says which data the
+# project was built against, and a change to it should show up in a diff.
+#
+# This tutorial repo git-ignores it because its upstream, us_treasury_curve,
+# pulls live data, so the bytes differ on every build.
+chartbook.lock
