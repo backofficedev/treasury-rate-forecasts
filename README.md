@@ -9,7 +9,7 @@ The data is the Federal Reserve's zero-coupon yield curve. The `us-treasury-curv
 
 ```toml
 [dependencies]
-"backofficedev/us_treasury_curve" = { git = "https://github.com/backofficedev/us-treasury-curve" }
+"backofficedev/us_treasury_curve" = {}
 
 [models.rate_forecast]
 path = "./_models/rate_forecast.json"

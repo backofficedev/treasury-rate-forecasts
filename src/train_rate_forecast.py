@@ -7,7 +7,7 @@ This pipeline does not pull it again, and does not reach into
 pipeline:
 
     [dependencies]
-    "backofficedev/us_treasury_curve" = { git = "https://github.com/backofficedev/us-treasury-curve" }
+    "backofficedev/us_treasury_curve" = {}
 
 and asks for the dataframe by name. What comes back is the copy that
 `chartbook lock inputs` froze, so this script reads the same bytes on every run

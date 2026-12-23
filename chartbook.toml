@@ -20,7 +20,7 @@ build = "doit"
 # The pipelines this one reads from. The key is this pipeline's own name for
 # the other one; the value says where to find it.
 [dependencies]
-"backofficedev/us_treasury_curve" = { git = "https://github.com/backofficedev/us-treasury-curve" }
+"backofficedev/us_treasury_curve" = {}
 
 [models.rate_forecast]
 name = "10-Year Rate AR(1)"
