@@ -57,7 +57,6 @@ build = "uv run doit"
 The same by hand:
 
 ```bash
-uv sync
 uv run chartbook lock inputs      # pin us_treasury_curve's snapshot; writes chartbook.lock
 uv run doit                       # train the model on the pinned copy, and build the site
 ```
