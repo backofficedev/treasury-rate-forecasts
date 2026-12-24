@@ -9,6 +9,8 @@ __pycache__/
 .doit-db.sqlite*
 /chartbook.links.toml
 .DS_Store
+/.venv/
+uv.lock
 
 # A real project COMMITS chartbook.lock. It is what says which data the
 # project was built against, and a change to it should show up in a diff.

@@ -49,7 +49,7 @@ That one command does two things, in order:
 
 ```toml
 [scripts]
-build = "doit"
+build = "uv run doit"
 ```
 
 `chartbook run` does not build `us_treasury_curve`, and does not read its folder. That folder is somebody's work. This pipeline reads the snapshot.
@@ -57,8 +57,9 @@ build = "doit"
 The same by hand:
 
 ```bash
-chartbook lock inputs      # pin us_treasury_curve's snapshot; writes chartbook.lock
-doit                       # train the model on the pinned copy, and build the site
+uv sync
+uv run chartbook lock inputs      # pin us_treasury_curve's snapshot; writes chartbook.lock
+uv run doit                       # train the model on the pinned copy, and build the site
 ```
 
 `doit` runs `chartbook lock inputs` itself, so the second command alone is enough.

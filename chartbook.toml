@@ -15,7 +15,7 @@ os_compatibility = [
 # Named commands. `chartbook run` pins what this pipeline depends on, if
 # nothing is pinned yet, and then runs `build`.
 [scripts]
-build = "doit"
+build = "uv run doit"
 
 # The pipelines this one reads from. The key is this pipeline's own name for
 # the other one; the value says where to find it.
