@@ -55,3 +55,13 @@ body = "Out of sample, the AR(1) forecast of the 10-year yield misses by about a
 depends_on = ["table/forecast_eval"]
 data_path = "./claims/forecast_vs_random_walk.toml"
 tags = ["Yield Curve", "Forecast"]
+
+# Two benchmark forecasts from a published paper, repeated on this data. It has
+# no display file, only the numbers, which src/compare_diebold_li.py writes.
+[tables.diebold_li]
+name = "Random walk and AR(1) forecasts, as in Diebold and Li (2006)"
+description = "Out-of-sample errors of the random walk and AR(1) forecasts of the 10-year yield 1, 6 and 12 months ahead, for January 1994 to December 2000."
+path = "./tables/diebold_li.toml"
+depends_on = ["us_treasury_curve:dataframe/fed_yield_curve"]
+docs_path = "./docs_src/tables/diebold_li.md"
+tags = ["Yield Curve", "Forecast"]

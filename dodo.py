@@ -1,8 +1,8 @@
 """Build the Treasury Rate Forecasts pipeline. This file uses the `doit` Python package.
 
-Four steps: pin what this pipeline reads from us_treasury_curve, train the model
-on the pinned copy, evaluate its forecasts (a table and a claim), and build
-the documentation site.
+Five steps: pin what this pipeline reads from us_treasury_curve, train the model
+on the pinned copy, evaluate its forecasts (a table and a claim), repeat two
+forecasts from a published paper (a table), and build the documentation site.
 """
 
 import shutil
@@ -67,6 +67,15 @@ def task_evaluate_forecasts():
     }
 
 
+def task_compare_diebold_li():
+    """Repeat two benchmark forecasts of Diebold and Li (2006): a table"""
+    return {
+        "actions": ["python ./src/compare_diebold_li.py"],
+        "file_dep": ["./src/compare_diebold_li.py", LOCK_FILE],
+        "targets": [assets.path("table/diebold_li")],
+    }
+
+
 def task_compile_sphinx_docs():
     """Compile the documentation site"""
     return {
@@ -80,6 +89,7 @@ def task_compile_sphinx_docs():
             METRICS_FILE,
             assets.path("table/forecast_eval"),
             *RESULTS,
+            assets.path("table/diebold_li"),
             *sorted(path for path in Path("./docs_src").rglob("*") if path.is_file()),
         ],
         "clean": True,

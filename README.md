@@ -1,21 +1,48 @@
 # Treasury Rate Forecasts
 
-Horizon-by-horizon AR(1) forecasting and out-of-sample evaluation for the 10-year US Treasury yield.
+Simple forecasts of the 10-year US Treasury yield, tested out of sample. It shows how one ChartBook pipeline reads another one's data.
 
-## About this project
+## Quickstart
 
-The data is the Federal Reserve's zero-coupon yield curve, pulled and declared by [`backofficedev/us_treasury_curve`](https://github.com/backofficedev/us-treasury-curve) (`fed_yield_curve`). This pipeline does not pull it again; it declares the dependency in `chartbook.toml`:
+You need git and [uv](https://docs.astral.sh/uv/). This repo reads the snapshot of `us-treasury-curve`, so build that one first.
+
+```bash
+git clone https://github.com/backofficedev/us-treasury-curve.git
+cd us-treasury-curve
+uv run chartbook run
+uv run chartbook snapshot
+cd ..
+
+git clone https://github.com/backofficedev/treasury-rate-forecasts.git
+cd treasury-rate-forecasts
+uv run chartbook run
+uv run pytest
+```
+
+The first run in each folder asks once whether you trust it. To see what was built, run `uv run chartbook docs open`.
+
+## What it builds
+
+| Asset | What it is |
+|---|---|
+| `model/rate_forecast` | An AR(1): tomorrow's 10-year yield from today's |
+| `table/forecast_eval` | AR(1) forecast errors against no change, 1, 5 and 20 trading days ahead |
+| `claim/forecast_vs_random_walk` | The main numbers of that table, for a paper to cite |
+| `table/diebold_li` | Two forecasts from a published paper, repeated on this data |
+
+## How it reads the other pipeline
+
+`chartbook.toml` names the pipeline and the dataframe:
 
 ```toml
 [dependencies]
 "backofficedev/us_treasury_curve" = {}
 
 [models.rate_forecast]
-path = "./_models/rate_forecast.json"
 depends_on = ["us_treasury_curve:dataframe/fed_yield_curve"]
 ```
 
-and loads the pinned snapshot in Python:
+Python then loads it by name:
 
 ```python
 from chartbook import data
@@ -23,44 +50,32 @@ from chartbook import data
 curve = data.load("us_treasury_curve:fed_yield_curve", format="pandas")
 ```
 
-## Quick Start
+The first run pins the newest snapshot in `chartbook.lock`. The pin moves only when you run `uv run chartbook lock inputs --update`. Commit `chartbook.lock` in your own project; only this tutorial leaves it out of git.
 
-Build and snapshot `us-treasury-curve` first:
+## Compared with published numbers
 
-```bash
-cd ../us-treasury-curve
-uv run chartbook run
-uv run chartbook snapshot
-```
+RMSE of forecasts of the 10-year yield, January 1994 to December 2000, in percentage points:
 
-Then build and snapshot this pipeline (on the first run, `chartbook run` prompts once to trust the folder, pins `us_treasury_curve` in `chartbook.lock`, and runs `uv run doit`):
+| Forecast | Months ahead | Published | This repo |
+|---|---|---|---|
+| Random walk | 1 | 0.254 | 0.245 |
+| Random walk | 6 | 0.758 | 0.740 |
+| Random walk | 12 | 1.052 | 1.016 |
+| AR(1) | 1 | 0.258 | 0.247 |
+| AR(1) | 6 | 0.755 | 0.737 |
+| AR(1) | 12 | 1.030 | 1.090 (does not match) |
 
-```bash
-cd ../treasury-rate-forecasts
-uv run chartbook run
-uv run chartbook snapshot
-```
+The paper uses unsmoothed Fama-Bliss yields and we use the Fed's smoothed curve, so the match is approximate. `src/test_compare_diebold_li.py` checks these and the paper's other statistics. For the 12-month AR(1), the mean, standard deviation and RMSE are outside our limits, and pytest reports those three as `xfailed`.
 
-If `chartbook` is already installed in your shell, you can omit `uv run`.
+Source: F. X. Diebold and C. Li, "Forecasting the term structure of government bond yields", *Journal of Econometrics* 130 (2006), 337-364. Numbers read in Tables 4 to 6 of the [2002 working paper](https://economics.sas.upenn.edu/sites/default/files/filevault/working-papers/02-026.pdf).
 
-## Updating the upstream pin
+## The tutorial
 
-If `us-treasury-curve` publishes a new snapshot, this model stays on its pinned copy until you move the pin and rebuild:
+Four small repositories that show how ChartBook projects fit together:
 
-```bash
-uv run chartbook lock inputs --update
-uv run chartbook run
-```
+- [us-macro-indicators](https://github.com/backofficedev/us-macro-indicators): charts and notebooks from FRED. It stands alone.
+- [us-treasury-curve](https://github.com/backofficedev/us-treasury-curve): the Treasury yield curve and short-term funding rates.
+- [treasury-rate-forecasts](https://github.com/backofficedev/treasury-rate-forecasts) (this repo): forecasts of the 10-year yield, made from the snapshot of `us-treasury-curve`.
+- [us-rates-outlook](https://github.com/backofficedev/us-rates-outlook): a paper that cites the committed results of `us-treasury-curve` and `treasury-rate-forecasts`.
 
-## Outputs for downstream papers
-
-`src/evaluate_forecasts.py` fits the AR(1) model at 1, 5, and 20 trading days against a no-change benchmark and writes:
-
-- `table/forecast_eval`: `_output/forecast_eval.tex` (with `\cbcheck` citations) and `tables/forecast_eval.toml` (committed).
-- `claim/forecast_vs_random_walk`: `claims/forecast_vs_random_walk.toml` (committed).
-
-[`backofficedev/us-rates-outlook`](https://github.com/backofficedev/us-rates-outlook) cites both from git using `mode = "results"`.
-
-## A note on `chartbook.lock`
-
-In your own project, **commit `chartbook.lock`** so collaborators can see which upstream snapshot the build used. This tutorial repo git-ignores it because `us_treasury_curve` pulls live data whose bytes differ on each build.
+To go through all four, see [Explore a Catalog](https://backofficedev.github.io/chartbook/tutorials/explore-a-catalog.html).

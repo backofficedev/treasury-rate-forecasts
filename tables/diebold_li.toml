@@ -1,0 +1,41 @@
+[ar1_12m]
+mean = { value = -0.81, unit = "pp", n = 84 }
+rho12 = -0.428
+rho24 = -0.008
+rmse = { value = 1.09, unit = "pp" }
+sd = { value = 0.729, unit = "pp" }
+
+[ar1_1m]
+mean = { value = -0.044, unit = "pp", n = 84 }
+rho1 = 0.242
+rho12 = -0.141
+rmse = { value = 0.247, unit = "pp" }
+sd = { value = 0.243, unit = "pp" }
+
+[ar1_6m]
+mean = { value = -0.309, unit = "pp", n = 84 }
+rho18 = -0.29
+rho6 = 0.055
+rmse = { value = 0.737, unit = "pp" }
+sd = { value = 0.669, unit = "pp" }
+
+[random_walk_12m]
+mean = { value = -0.013, unit = "pp", n = 84 }
+rho12 = -0.536
+rho24 = 0.089
+rmse = { value = 1.016, unit = "pp" }
+sd = { value = 1.016, unit = "pp" }
+
+[random_walk_1m]
+mean = { value = -0.009, unit = "pp", n = 84 }
+rho1 = 0.236
+rho12 = -0.142
+rmse = { value = 0.245, unit = "pp" }
+sd = { value = 0.245, unit = "pp" }
+
+[random_walk_6m]
+mean = { value = -0.006, unit = "pp", n = 84 }
+rho18 = -0.277
+rho6 = 0.006
+rmse = { value = 0.74, unit = "pp" }
+sd = { value = 0.74, unit = "pp" }

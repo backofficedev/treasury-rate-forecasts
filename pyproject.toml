@@ -10,3 +10,10 @@ dependencies = [
     "pandas",
     "pyarrow",
 ]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+pythonpath = ["src"]
