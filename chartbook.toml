@@ -1,5 +1,5 @@
 [project]
-requires_chartbook = ">=0.8.0.dev0"
+requires_chartbook = ">=0.8.0"
 name = "Treasury Rate Forecasts"
 description = "Horizon-by-horizon AR(1) forecasting and out-of-sample evaluation for the 10-year US Treasury yield."
 contributors = [

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Horizon-by-horizon AR(1) forecasting and out-of-sample evaluation for the 10-year US Treasury yield."
 requires-python = ">=3.12"
 dependencies = [
-    "chartbook>=0.8.0.dev0",
+    "chartbook>=0.8.0",
     "doit==0.36.0",
     "numpy",
     "pandas",
