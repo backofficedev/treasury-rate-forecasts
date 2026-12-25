@@ -19,7 +19,7 @@ uv run chartbook run
 uv run pytest
 ```
 
-The first run in each folder asks once whether you trust it. To see what was built, run `uv run chartbook docs open`.
+This takes a few minutes, mostly the first `chartbook run`. Each folder asks once whether you trust it, and the first snapshot asks to create a catalog: answer yes to both. To see what was built, run `uv run chartbook docs open`.
 
 ## What it builds
 
@@ -65,7 +65,9 @@ RMSE of forecasts of the 10-year yield, January 1994 to December 2000, in percen
 | AR(1) | 6 | 0.755 | 0.737 |
 | AR(1) | 12 | 1.030 | 1.090 (does not match) |
 
-The paper uses unsmoothed Fama-Bliss yields and we use the Fed's smoothed curve, so the match is approximate. `src/test_compare_diebold_li.py` checks these and the paper's other statistics. For the 12-month AR(1), the mean, standard deviation and RMSE are outside our limits, and pytest reports those three as `xfailed`.
+The paper uses unsmoothed Fama-Bliss yields and we use the Fed's smoothed curve, so the match is approximate. `src/test_compare_diebold_li.py` checks these and the paper's other statistics: 27 of 30 match within its limits.
+
+The other three are the mean, standard deviation and RMSE of the 12-month AR(1). The mean error is the furthest off: -0.603 published, -0.810 here. We do not know why. pytest reports these three as `xfailed`.
 
 Source: F. X. Diebold and C. Li, "Forecasting the term structure of government bond yields", *Journal of Econometrics* 130 (2006), 337-364. Numbers read in Tables 4 to 6 of the [2002 working paper](https://economics.sas.upenn.edu/sites/default/files/filevault/working-papers/02-026.pdf).
 

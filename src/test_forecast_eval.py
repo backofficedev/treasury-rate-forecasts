@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 
 from chartbook import claims, data, tables
-from chartbook.env import get_project_root
 
 HORIZONS = (1, 5, 20)
 # The table is rounded to 0.01 basis points, so half of that, and a little for floating point
@@ -14,8 +13,6 @@ ROUNDING = 0.0051
 @pytest.fixture(scope="module")
 def rate():
     """The pinned 10-year yield, in basis points."""
-    if not (get_project_root() / "chartbook.lock").exists():
-        pytest.fail("Nothing is pinned yet. Run `uv run chartbook run` first.")
     curve = data.load("us_treasury_curve:fed_yield_curve", format="pandas")
     if "Date" in curve.columns:
         curve = curve.set_index("Date")
